@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+@import "tailwindcss";
+
+/* ─── Global smooth scroll ────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* offset for sticky navbar */
+}
+
+@theme {
+  --color-primary: #ec5b13;
+  --color-background-light: #f8f6f6;
+  --color-background-dark: #221610;
+  --color-agri-green: #2d4a22;
+  --color-agri-amber: #f59e0b;
+  --font-display: "Public Sans", sans-serif;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { transform: translateX(-120%) skewX(-12deg); }
+  100% { transform: translateX(220%)  skewX(-12deg); }
+}
+
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.4; }
+  100% { transform: scale(4); opacity: 0;   }
+}
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0   rgba(46,125,50,0.45); }
+  70%  { box-shadow: 0 0 0 10px rgba(46,125,50,0);    }
+  100% { box-shadow: 0 0 0 0   rgba(46,125,50,0);     }
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes fill-slide {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Page slide transitions */
+@keyframes slide-in-from-right {
+  from { opacity: 0; transform: translateX(48px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes slide-in-from-left {
+  from { opacity: 0; transform: translateX(-48px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+/* Navbar active pill pop-in */
+@keyframes pill-slide-in {
+  0%   { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+
+/* ─── Button Utilities ──────────────────────────────────────────── */
+@layer utilities {
+
+  /* ─── Page Slide Transitions ───────────────────────────────────── */
+  .page-slide-right {
+    animation: slide-in-from-right 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+  .page-slide-left {
+    animation: slide-in-from-left 0.38s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  /* --- Primary green button --- */
+
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    transition:
+      background-color 0.25s ease,
+      transform        0.2s cubic-bezier(0.34,1.56,0.64,1),
+      box-shadow       0.25s ease;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255,255,255,0.35) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%) skewX(-12deg);
+    transition: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(46,125,50,0.35);
+  }
+  .btn-primary:hover::before {
+    animation: shimmer 0.65s ease forwards;
+  }
+  .btn-primary:active {
+    transform: scale(0.96) translateY(0);
+    box-shadow: 0 4px 12px rgba(46,125,50,0.2);
+    transition-duration: 0.08s;
+  }
+
+  /* --- Ghost / outline button --- */
+  .btn-ghost {
+    position: relative;
+    overflow: hidden;
+    transition:
+      color      0.25s ease,
+      transform  0.2s cubic-bezier(0.34,1.56,0.64,1),
+      box-shadow 0.25s ease;
+  }
+  .btn-ghost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+    border-radius: inherit;
+  }
+  .btn-ghost:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-ghost:hover {
+    transform: translateY(-3px);
+  }
+  .btn-ghost:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
+  }
+
+  /* --- White / card button --- */
+  .btn-white {
+    position: relative;
+    overflow: hidden;
+    transition:
+      background-color 0.25s ease,
+      color            0.25s ease,
+      transform        0.2s cubic-bezier(0.34,1.56,0.64,1),
+      box-shadow       0.25s ease,
+      border-color     0.25s ease;
+  }
+  .btn-white::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(46,125,50,0) 0%,
+      rgba(46,125,50,0.08) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46,125,50,0.15);
+  }
+  .btn-white:hover::after {
+    opacity: 1;
+  }
+  .btn-white:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+
+  /* --- Nav pill button --- */
+  .btn-nav {
+    transition:
+      background-color 0.2s ease,
+      color            0.2s ease,
+      box-shadow       0.2s ease,
+      transform        0.15s ease;
+  }
+  .btn-nav:hover {
+    transform: translateY(-1px);
+  }
+  .btn-nav:active {
+    transform: scale(0.95);
+    transition-duration: 0.08s;
+  }
+
+  /* --- CTA pulsing button --- */
+  .btn-cta {
+    position: relative;
+    overflow: hidden;
+    transition:
+      background-color 0.25s ease,
+      color            0.25s ease,
+      transform        0.2s cubic-bezier(0.34,1.56,0.64,1),
+      box-shadow       0.25s ease;
+  }
+  .btn-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255,255,255,0.25) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  .btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.25);
+  }
+  .btn-cta:hover::before {
+    animation: shimmer 0.7s ease forwards;
+  }
+  .btn-cta:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
+  }
+
+  /* --- Icon arrow nudge on hover (use on icons inside buttons) --- */
+  .icon-nudge {
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  button:hover .icon-nudge,
+  a:hover .icon-nudge {
+    transform: translateX(4px);
+  }
+
+  /* ─── Glass + glass-modal ──────────────────────────────────────── */
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .dark .glass-effect {
+    background: rgba(34, 22, 16, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .modal-overlay {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+  }
+  .modal-glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .dark .modal-glass {
+    background: rgba(34, 22, 16, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}

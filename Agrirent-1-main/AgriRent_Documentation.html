@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriRent — Complete Project Documentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --green: #2e7d32;
+    --green-light: #4caf50;
+    --green-bg: #e8f5e9;
+    --text: #1a1a2e;
+    --text-secondary: #4a4a6a;
+    --text-muted: #8888a8;
+    --border: #e2e2ee;
+    --bg-code: #f5f5fa;
+    --bg-note: #e8f5e9;
+    --bg-important: #fff3e0;
+    --bg-warning: #fff8e1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 11pt;
+    padding: 0;
+    background: white;
+  }
+
+  /* ─── Print styles ─── */
+  @media print {
+    body { padding: 0; font-size: 10pt; }
+    .page-break { page-break-before: always; }
+    .no-break { page-break-inside: avoid; }
+    h1, h2, h3 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+    .cover-page { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  }
+
+  @page {
+    margin: 1.8cm 1.5cm;
+    size: A4;
+  }
+
+  /* ─── Cover Page ─── */
+  .cover-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 3px solid var(--green);
+    padding-bottom: 40px;
+  }
+
+  .cover-logo {
+    font-size: 60pt;
+    margin-bottom: 8px;
+  }
+
+  .cover-title {
+    font-size: 32pt;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+  }
+
+  .cover-subtitle {
+    font-size: 14pt;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+  }
+
+  .cover-meta {
+    font-size: 10pt;
+    color: var(--text-muted);
+    line-height: 2;
+  }
+
+  .cover-meta strong {
+    color: var(--text-secondary);
+  }
+
+  /* ─── Headings ─── */
+  h1 {
+    font-size: 22pt;
+    font-weight: 900;
+    color: var(--green);
+    border-bottom: 3px solid var(--green);
+    padding-bottom: 8px;
+    margin: 36px 0 18px;
+    letter-spacing: -0.5px;
+  }
+
+  h2 {
+    font-size: 16pt;
+    font-weight: 800;
+    color: var(--text);
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 6px;
+    margin: 28px 0 14px;
+  }
+
+  h3 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--text);
+    margin: 22px 0 10px;
+  }
+
+  h4 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin: 16px 0 8px;
+  }
+
+  /* ─── Paragraphs & Lists ─── */
+  p { margin: 8px 0; }
+
+  ul, ol {
+    margin: 8px 0 8px 20px;
+  }
+
+  li { margin: 3px 0; }
+
+  /* ─── Tables ─── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 10pt;
+  }
+
+  th {
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: #fafafe;
+  }
+
+  /* ─── Code ─── */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    background: var(--bg-code);
+    padding: 2px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  pre {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    line-height: 1.6;
+  }
+
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  /* ─── Callout Boxes ─── */
+  .note, .important, .warning {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 14px 0;
+    font-size: 10pt;
+    border-left: 4px solid;
+  }
+
+  .note {
+    background: var(--bg-note);
+    border-color: var(--green);
+  }
+
+  .note::before { content: "ℹ️ NOTE: "; font-weight: 700; }
+
+  .important {
+    background: var(--bg-important);
+    border-color: #e65100;
+  }
+
+  .important::before { content: "⚠️ IMPORTANT: "; font-weight: 700; }
+
+  .warning {
+    background: var(--bg-warning);
+    border-color: #f9a825;
+  }
+
+  .warning::before { content: "📌 "; font-weight: 700; }
+
+  /* ─── Horizontal Rule ─── */
+  hr {
+    border: none;
+    border-top: 1.5px solid var(--border);
+    margin: 24px 0;
+  }
+
+  /* ─── File tree ─── */
+  .file-tree {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    line-height: 1.7;
+    white-space: pre;
+    margin: 12px 0;
+  }
+
+  .file-tree .dir { color: #89b4fa; }
+  .file-tree .file { color: #a6e3a1; }
+  .file-tree .comment { color: #6c7086; }
+
+  /* ─── Section badge ─── */
+  .section-num {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-weight: 800;
+    font-size: 9pt;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* ─── Color swatch ─── */
+  .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin-right: 6px;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: #f8f8fc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin: 20px 0;
+  }
+
+  .toc h2 {
+    border: none;
+    margin: 0 0 12px;
+    padding: 0;
+    font-size: 14pt;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .toc li {
+    margin: 5px 0;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .toc a {
+    color: var(--green);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- COVER PAGE                                                  -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-logo">🚜</div>
+  <div class="cover-title">AgriRent</div>
+  <div class="cover-subtitle">Complete Project Documentation</div>
+  <hr style="width:120px; border-color: #4caf50; margin: 20px auto;">
+  <div class="cover-meta">
+    <strong>Platform:</strong> Agricultural Equipment Rental Marketplace<br>
+    <strong>Stack:</strong> React 19 · TypeScript · Vite · TailwindCSS v4<br>
+    <strong>Version:</strong> 0.0.0 (Prototype / MVP)<br>
+    <strong>Runtime:</strong> http://localhost:3000<br>
+    <strong>Date:</strong> April 2026
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS                                           -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<div class="toc">
+  <h2>📑 Table of Contents</h2>
+  <ol>
+    <li>Technology Stack</li>
+    <li>Project Structure</li>
+    <li>Application Architecture
+      <ol type="a">
+        <li>Entry Flow</li>
+        <li>Routing System</li>
+        <li>Authentication Flow</li>
+      </ol>
+    </li>
+    <li>Component Reference
+      <ol type="a">
+        <li>Landing Page Components</li>
+        <li>Page Components</li>
+        <li>Shared Components</li>
+        <li>Dashboard Components</li>
+      </ol>
+    </li>
+    <li>Internationalization (i18n)</li>
+    <li>Design System</li>
+    <li>Data Flow</li>
+    <li>Key Patterns</li>
+    <li>Build &amp; Run</li>
+    <li>File Size Summary</li>
+    <li>Lucide Icons Inventory</li>
+    <li>Responsive Design &amp; Breakpoints</li>
+    <li>External Resources &amp; CDN Dependencies</li>
+    <li>Known Limitations &amp; Future Scope</li>
+    <li>Glossary</li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 1. TECHNOLOGY STACK                                          -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">1</span> Technology Stack</h1>
+
+<table>
+  <thead>
+    <tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>UI Framework</strong></td><td>React</td><td>19.0.0</td><td>Component-based UI with hooks</td></tr>
+    <tr><td><strong>Language</strong></td><td>TypeScript</td><td>~5.8.2</td><td>Static typing, interfaces, type safety</td></tr>
+    <tr><td><strong>Build Tool</strong></td><td>Vite</td><td>6.2.0</td><td>Dev server, HMR, bundling</td></tr>
+    <tr><td><strong>Styling</strong></td><td>TailwindCSS</td><td>4.1.14</td><td>Utility-first CSS framework</td></tr>
+    <tr><td><strong>TW Plugin</strong></td><td>@tailwindcss/vite</td><td>4.1.14</td><td>Vite-native Tailwind integration</td></tr>
+    <tr><td><strong>Icons</strong></td><td>lucide-react</td><td>0.546.0</td><td>30+ icons used across components</td></tr>
+    <tr><td><strong>Maps</strong></td><td>Leaflet</td><td>1.9.4</td><td>Interactive map with markers &amp; popups</td></tr>
+    <tr><td><strong>Maps Types</strong></td><td>@types/leaflet</td><td>1.9.21</td><td>TypeScript definitions for Leaflet</td></tr>
+    <tr><td><strong>Animation</strong></td><td>motion (Framer Motion)</td><td>12.23.24</td><td>Installed but not actively used</td></tr>
+    <tr><td><strong>AI</strong></td><td>@google/genai</td><td>1.29.0</td><td>Gemini AI integration (configured, not used in UI)</td></tr>
+    <tr><td><strong>Server</strong></td><td>Express</td><td>4.21.2</td><td>Backend server (available, not actively serving)</td></tr>
+    <tr><td><strong>Module Type</strong></td><td>ESModule</td><td>—</td><td><code>"type": "module"</code> in package.json</td></tr>
+  </tbody>
+</table>
+
+<h3>Environment Variables</h3>
+<table>
+  <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>GEMINI_API_KEY</code></td><td>API key for Google Gemini AI calls</td></tr>
+    <tr><td><code>APP_URL</code></td><td>Self-referential URL for the hosted app</td></tr>
+    <tr><td><code>DISABLE_HMR</code></td><td>When <code>"true"</code>, disables Vite Hot Module Replacement</td></tr>
+  </tbody>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 2. PROJECT STRUCTURE                                        -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<h1><span class="section-num">2</span> Project Structure</h1>
+
+<div class="file-tree"><span class="dir">Agrirent-1-main/</span>
+├── index.html                     <span class="comment">← HTML entry point (mounts #root)</span>
+├── package.json                   <span class="comment">← Dependencies &amp; scripts</span>
+├── vite.config.ts                 <span class="comment">← Vite + Tailwind + React config</span>
+├── tsconfig.json                  <span class="comment">← TypeScript compiler options</span>
+├── .env.example                   <span class="comment">← Environment variable template</span>
+├── .gitignore
+├── README.md
+│
+└── <span class="dir">src/</span>
+    ├── <span class="file">main.tsx</span>                   <span class="comment">← React DOM entry (StrictMode → App)</span>
+    ├── <span class="file">App.tsx</span>                    <span class="comment">← Root component: routing, landing page sections</span>
+    ├── <span class="file">i18n.tsx</span>                   <span class="comment">← Internationalization system (5 languages)</span>
+    ├── <span class="file">index.css</span>                  <span class="comment">← Global CSS: fonts, animations, button utilities</span>
+    │
+    ├── <span class="dir">pages/</span>
+    │   ├── <span class="file">Dashboard.tsx</span>          <span class="comment">← Full dashboard page (after login)</span>
+    │   └── <span class="file">HowItWorks.tsx</span>         <span class="comment">← "How It Works" informational page</span>
+    │
+    └── <span class="dir">components/</span>
+        ├── <span class="file">AuthModal.tsx</span>          <span class="comment">← Login / Signup modal (2-step signup)</span>
+        ├── <span class="file">Community.tsx</span>          <span class="comment">← Community section (unused in routing)</span>
+        ├── <span class="file">LanguageSwitcher.tsx</span>   <span class="comment">← Language dropdown (5 languages)</span>
+        │
+        └── <span class="dir">dashboard/</span>
+            ├── <span class="file">Sidebar.tsx</span>        <span class="comment">← Dashboard navigation sidebar</span>
+            ├── <span class="file">BrowseEquipment.tsx</span> <span class="comment">← Equipment catalog with search/filter/book</span>
+            ├── <span class="file">EquipmentMap.tsx</span>   <span class="comment">← Leaflet map with equipment markers</span>
+            ├── <span class="file">ListEquipment.tsx</span>  <span class="comment">← Form to list your own equipment</span>
+            ├── <span class="file">MyRentals.tsx</span>      <span class="comment">← Rental management table</span>
+            ├── <span class="file">Earnings.tsx</span>       <span class="comment">← Spending/earnings analytics</span>
+            ├── <span class="file">Notifications.tsx</span>  <span class="comment">← Notification feed</span>
+            └── <span class="file">ProfileSettings.tsx</span> <span class="comment">← User profile editor (3 tabs)</span></div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 3. APPLICATION ARCHITECTURE                                 -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">3</span> Application Architecture</h1>
+
+<h2>3.1 Entry Flow</h2>
+
+<p>The app boots via a straightforward chain:</p>
+
+<pre><code>index.html
+  └── &lt;script src="/src/main.tsx"&gt;
+        └── createRoot(#root) → &lt;StrictMode&gt; → &lt;App /&gt;
+              └── &lt;I18nProvider&gt;  →  &lt;AppContent /&gt;
+                    ├── route = "home"         → Landing Page
+                    ├── route = "how-it-works" → HowItWorks page
+                    └── route = "dashboard"    → Dashboard (full screen)</code></pre>
+
+<h2>3.2 Routing System</h2>
+
+<div class="important">AgriRent uses a <strong>custom state-based router</strong> — there is <strong>no React Router</strong>. Navigation is managed via <code>useState</code> in <code>AppContent</code>.</div>
+
+<table>
+  <thead><tr><th>Route State</th><th>What Renders</th><th>Entry Point</th></tr></thead>
+  <tbody>
+    <tr><td><code>'home'</code></td><td>Landing page (Hero → Features → Equipment → CTA → Footer)</td><td>Default / nav click</td></tr>
+    <tr><td><code>'how-it-works'</code></td><td>HowItWorks page + Footer</td><td>Nav click</td></tr>
+    <tr><td><code>'dashboard'</code></td><td>Full Dashboard (replaces everything)</td><td>Successful login/signup</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Page transitions</strong> use CSS animations (<code>page-slide-right</code> / <code>page-slide-left</code>) with direction awareness based on <code>routeOrder</code>:</p>
+<ul>
+  <li><code>home</code> → index 0</li>
+  <li><code>how-it-works</code> → index 1</li>
+  <li>Moving to higher index = slide from right; lower = slide from left</li>
+</ul>
+
+<h2>3.3 Authentication Flow</h2>
+
+<pre><code>Click Login/Signup button (Navbar / Hero / Equipment / CTA)
+  └── AuthModal opens
+        ├── Login View:  Split-panel form (email + password)
+        │     └── onSuccess() → setCurrentRoute("dashboard")
+        │
+        └── Signup View: 2-Step Wizard
+              ├── Step 1: Name, Email, Phone, Password
+              └── Step 2: Village, Landmark, City, District, State, Pincode
+                    └── onSuccess() → setCurrentRoute("dashboard")</code></pre>
+
+<div class="note">Authentication is <strong>frontend-only simulation</strong> — no backend validation or user storage. Form submission calls <code>onSuccess()</code> which navigates to the dashboard.</div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 4. COMPONENT REFERENCE                                      -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">4</span> Component Reference</h1>
+
+<h2>4.1 Landing Page Components (in App.tsx)</h2>
+
+<p>All landing page sections are defined <strong>inline</strong> in <code>App.tsx</code>:</p>
+
+<table>
+  <thead><tr><th>Component</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Navbar</strong></td><td>Sticky top bar with pill-style nav, mobile hamburger menu, language switcher, login/signup buttons</td></tr>
+    <tr><td><strong>Hero</strong></td><td>Full-screen hero with parallax background image, animated text reveal, CTA buttons</td></tr>
+    <tr><td><strong>Features</strong></td><td>2-column layout: feature cards (24/7 Support, Verified Equipment, Doorstep Delivery) + parallax image</td></tr>
+    <tr><td><strong>Equipment</strong></td><td>3-card equipment showcase (Tractor, Harvester, Tiller) with prices, badges, hover effects</td></tr>
+    <tr><td><strong>CTA</strong></td><td>Call-to-action banner with parallax background and green gradient overlay</td></tr>
+    <tr><td><strong>Footer</strong></td><td>Brand, links (About/Contact/FAQ), social icons (Instagram, GitHub), copyright</td></tr>
+  </tbody>
+</table>
+
+<h4>Custom Hooks Used in Landing Page</h4>
+<table>
+  <thead><tr><th>Hook</th><th>Purpose</th><th>Implementation</th></tr></thead>
+  <tbody>
+    <tr><td><code>useParallax(speed)</code></td><td>Shifts element Y based on scroll</td><td>Uses <code>requestAnimationFrame</code>, returns a <code>ref</code></td></tr>
+    <tr><td><code>useScrollReveal(threshold)</code></td><td>Fade-in + slide-up when entering viewport</td><td>Uses <code>IntersectionObserver</code>, returns <code>{ ref, visible }</code></td></tr>
+  </tbody>
+</table>
+
+<h2>4.2 Page Components</h2>
+
+<h3>HowItWorks.tsx</h3>
+<p><strong>Props:</strong> <code>onOpenSignup</code>, <code>onNavigate</code></p>
+<table>
+  <thead><tr><th>Section</th><th>Content</th></tr></thead>
+  <tbody>
+    <tr><td>Hero</td><td>"How AgriRent Works" title with green gradient background</td></tr>
+    <tr><td>Steps (4 cards)</td><td>1. Enter Location → 2. Browse Gear → 3. Book Instantly → 4. Use &amp; Return</td></tr>
+    <tr><td>Owner Section</td><td>"Earn from Your Equipment" — List → Price → Get Bookings → Earn Income</td></tr>
+    <tr><td>CTA</td><td>"Ready to transform your farming?" with Browse / List buttons</td></tr>
+  </tbody>
+</table>
+
+<h3>Dashboard.tsx</h3>
+<p>The main dashboard page, managing all dashboard state:</p>
+
+<h4>State Management</h4>
+<pre><code>activeSection  → which panel is shown (overview/rentals/browse/etc.)
+rentals        → Rental[] array (initialized with 4 mock rentals)
+notifications  → Notification[] array (initialized with 5 mock notifications)
+sidebarOpen    → mobile sidebar toggle
+headerSearch   → search input in header</code></pre>
+
+<h4>Dashboard Sections (rendered conditionally by activeSection)</h4>
+<table>
+  <thead><tr><th>Section ID</th><th>Component</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>overview</code></td><td><code>OverviewSection</code> (inline)</td><td>Welcome card, 4 stat cards, recent rentals, quick actions, recommended</td></tr>
+    <tr><td><code>rentals</code></td><td><code>MyRentals</code></td><td>Full rental table with filters</td></tr>
+    <tr><td><code>browse</code></td><td><code>BrowseEquipment</code></td><td>Equipment catalog with search/filter/booking</td></tr>
+    <tr><td><code>list-equipment</code></td><td><code>ListEquipment</code></td><td>List your own equipment for rent</td></tr>
+    <tr><td><code>earnings</code></td><td><code>Earnings</code></td><td>Spending analytics, bar chart, top equipment</td></tr>
+    <tr><td><code>notifications</code></td><td><code>Notifications</code></td><td>Notification feed with mark-as-read</td></tr>
+    <tr><td><code>profile</code></td><td><code>ProfileSettings</code></td><td>Personal info, farm details, security tabs</td></tr>
+  </tbody>
+</table>
+
+<h2>4.3 Shared Components</h2>
+
+<h3>AuthModal.tsx</h3>
+<table>
+  <thead><tr><th>Props</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>initialView</code></td><td><code>'login' | 'signup'</code></td><td>Which form to show</td></tr>
+    <tr><td><code>onClose</code></td><td><code>() =&gt; void</code></td><td>Close the modal</td></tr>
+    <tr><td><code>onSwitchView</code></td><td><code>(view) =&gt; void</code></td><td>Toggle between login/signup</td></tr>
+    <tr><td><code>onSuccess</code></td><td><code>() =&gt; void</code></td><td>Called on form submit (navigates to dashboard)</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Login View:</strong> Split-panel modal — left side has green marketing panel with stats (10K+ Farmers, 5000+ Equipment, 200+ Cities), value props, and a testimonial. Right side has email/password form.</p>
+
+<p><strong>Signup View:</strong> 2-step wizard — Step 1: Full Name, Email, Phone, Password. Step 2: Village/Street, Landmark, City, District, State (dropdown of 31 Indian states), Pincode (6-digit).</p>
+
+<h3>LanguageSwitcher.tsx</h3>
+<p>Dropdown with globe icon. Supports 5 languages. Uses <code>useI18n()</code> hook. Click-outside-to-close via <code>mousedown</code> event listener.</p>
+
+<h3>Community.tsx</h3>
+<p>Community section with image, "Harvesting Success Through Community" heading, and feature list (tool-sharing, farming expertise, sustainable practices).</p>
+<div class="note">This component exists but is <strong>not currently rendered</strong> in any route. Available for future use.</div>
+
+<div class="page-break"></div>
+
+<h2>4.4 Dashboard Components</h2>
+
+<h3>Sidebar.tsx</h3>
+<p>Dark sidebar (<code>#0f1a12</code>) with 7 nav items, active state indicator (green dot), notification badge, user profile card at bottom, and logout button. Responsive: slides in/out on mobile with backdrop overlay.</p>
+<p><strong>Nav Items:</strong> Dashboard, My Rentals, Browse, List Equipment, Earnings, Alerts, Profile</p>
+
+<h3>BrowseEquipment.tsx (501 lines — largest component)</h3>
+<p>Core marketplace functionality:</p>
+<ul>
+  <li><strong>Pincode search</strong> — primary filter with green-styled input</li>
+  <li><strong>Text search</strong> — by name, city, description, or owner name</li>
+  <li><strong>Category pills</strong> — All, Tractors, Harvesters, Tillers, Pumps, Seeders, Sprayers</li>
+  <li><strong>Equipment cards</strong> — image, tag badge, pincode overlay, address block, expandable owner info</li>
+  <li><strong>Booking modal</strong> — date picker, cost calculator (duration × rate), confirm button</li>
+  <li><strong>Booking confirmation</strong> — success animation, auto-redirect to My Rentals</li>
+</ul>
+<p><strong>Equipment Data:</strong> 9 hardcoded listings across UP cities (Lucknow, Kanpur, Varanasi, Delhi, Agra, Bareilly, Prayagraj, Sitapur, Aligarh).</p>
+
+<h4>Data Interfaces</h4>
+<pre><code>interface Address {
+  street: string;
+  landmark: string;
+  city: string;
+  district: string;
+  state: string;
+  pincode: string;
+}
+
+interface Equipment {
+  id: number;
+  name: string;
+  description: string;
+  image: string;
+  pricePerDay: number;
+  category: string;
+  available: boolean;
+  tag?: string;
+  tagColor?: string;
+  ownerName: string;
+  ownerPhone: string;
+  ownerRating: number;
+  ownerReviews: number;
+  address: Address;
+}</code></pre>
+
+<h3 class="no-break">EquipmentMap.tsx (354 lines)</h3>
+<p>Interactive Leaflet map.</p>
+<ul>
+  <li><strong>GPS detection</strong> — auto-centers on user with blue marker + 20km radius circle</li>
+  <li><strong>City centers</strong> — hardcoded lat/lng for 9 cities for <code>flyTo</code> animation</li>
+  <li><strong>Custom markers</strong> — green (available) / red (unavailable) with tractor emoji, pulse animation</li>
+  <li><strong>Rich popups</strong> — equipment image, owner card with star rating, price, distance from user</li>
+  <li><strong>Global callback</strong> — <code>window.__agrirentRent(id)</code> for popup button clicks</li>
+  <li><strong>Haversine formula</strong> — calculates real distance between user and equipment</li>
+</ul>
+<div class="note">The <code>EquipmentMap</code> component exists but is <strong>not currently rendered</strong> in the <code>BrowseEquipment</code> view. It's scaffolded for future integration.</div>
+
+<h3>MyRentals.tsx</h3>
+<h4>Rental Data Model</h4>
+<pre><code>interface Rental {
+  id: number;
+  equipment: string;
+  image: string;
+  startDate: string;
+  endDate: string;
+  status: 'Active' | 'Returning Today' | 'Upcoming' | 'Completed' | 'Cancelled';
+  pricePerDay: number;
+  days: number;
+}</code></pre>
+
+<h4>Status Colors</h4>
+<table>
+  <thead><tr><th>Status</th><th>Color</th><th>Icon</th></tr></thead>
+  <tbody>
+    <tr><td>Active</td><td>Green</td><td>CheckCircle</td></tr>
+    <tr><td>Returning Today</td><td>Amber</td><td>AlertCircle</td></tr>
+    <tr><td>Upcoming</td><td>Blue</td><td>Clock</td></tr>
+    <tr><td>Completed</td><td>Slate</td><td>CheckCircle</td></tr>
+    <tr><td>Cancelled</td><td>Red</td><td>XCircle</td></tr>
+  </tbody>
+</table>
+
+<p><strong>Features:</strong> Tab filters (All/Active/Upcoming/Completed), compact mode for dashboard overview, detail modal, cancel confirmation dialog.</p>
+
+<h3>ListEquipment.tsx</h3>
+<p>Equipment listing form for owners. Stats row (Total Listed, Active, Pending Review), existing listings table, "Add Equipment" modal form with fields: Name, Category, Price/Day, City, Availability period, Description, Photo upload (UI only). 2 pre-populated mock listings.</p>
+
+<h3>Earnings.tsx</h3>
+<p>Financial analytics. 3 summary cards (Total Spent, Total Rentals, Avg Cost/Rental), visual bar chart (6 months), monthly table with year toggle, top equipment ranking list. Export button (UI only).</p>
+
+<h3>Notifications.tsx</h3>
+<pre><code>interface Notification {
+  id: number;
+  title: string;
+  message: string;
+  time: string;
+  read: boolean;
+  type: 'booking' | 'payment' | 'reminder' | 'info';
+}</code></pre>
+<p><strong>Type Colors:</strong> booking=green, payment=blue, reminder=amber, info=slate. Features: unread indicator, mark individual/all as read.</p>
+
+<h3>ProfileSettings.tsx</h3>
+<table>
+  <thead><tr><th>Tab</th><th>Fields</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Personal Info</strong></td><td>Full Name, Email, Phone, Location</td></tr>
+    <tr><td><strong>Farm Details</strong></td><td>Farm Size, Crop Types, Bio</td></tr>
+    <tr><td><strong>Security</strong></td><td>Current Password, New Password, Confirm Password</td></tr>
+  </tbody>
+</table>
+<p><strong>Pre-filled:</strong> Divya Sharma, divya@farmer.com, Pune Maharashtra, 12 Acres, Wheat/Soybean/Cotton</p>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 5. I18N                                                     -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">5</span> Internationalization (i18n)</h1>
+
+<h2>System Design</h2>
+<p><code>i18n.tsx</code> implements a React Context-based i18n system:</p>
+
+<pre><code>type Language = 'en' | 'hi' | 'ta' | 'pa' | 'as';
+
+// Provider wraps the entire app
+&lt;I18nProvider&gt;  →  React Context with { language, setLanguage, t }
+
+// Usage in any component
+const { t } = useI18n();
+t('hero.title1')  // returns translated string</code></pre>
+
+<h2>Supported Languages</h2>
+<table>
+  <thead><tr><th>Code</th><th>Language</th><th>Script</th></tr></thead>
+  <tbody>
+    <tr><td><code>en</code></td><td>English</td><td>Latin</td></tr>
+    <tr><td><code>hi</code></td><td>हिन्दी (Hindi)</td><td>Devanagari</td></tr>
+    <tr><td><code>ta</code></td><td>தமிழ் (Tamil)</td><td>Tamil</td></tr>
+    <tr><td><code>pa</code></td><td>ਪੰਜਾਬੀ (Punjabi)</td><td>Gurmukhi</td></tr>
+    <tr><td><code>as</code></td><td>অসমীয়া (Assamese)</td><td>Bengali</td></tr>
+  </tbody>
+</table>
+
+<h2>Translation Coverage</h2>
+<p>The landing page is <strong>fully translated</strong> (38 keys × 5 languages = 190 translations). The dashboard and auth modals are <strong>English only</strong>.</p>
+
+<p><strong>Translation key pattern:</strong> <code>section.subsection.detail</code></p>
+<ul>
+  <li><code>nav.*</code> — Navigation items</li>
+  <li><code>hero.*</code> — Hero section</li>
+  <li><code>features.*</code> — Features section</li>
+  <li><code>equipment.*</code> — Equipment cards</li>
+  <li><code>cta.*</code> — Call-to-action</li>
+  <li><code>footer.*</code> — Footer</li>
+</ul>
+
+<p><strong>Fallback chain:</strong> Current language → English → raw key string</p>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 6. DESIGN SYSTEM                                            -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">6</span> Design System</h1>
+
+<h2>6.1 Color Palette</h2>
+<table>
+  <thead><tr><th>Usage</th><th>Hex</th><th>Preview</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Primary Green</td><td><code>#2e7d32</code></td><td><span class="swatch" style="background:#2e7d32"></span></td><td>Buttons, links, active states, branding</td></tr>
+    <tr><td>Green Light</td><td><code>#4caf50</code></td><td><span class="swatch" style="background:#4caf50"></span></td><td>Badges, backgrounds, hover accents</td></tr>
+    <tr><td>Green Dark</td><td><code>#1b5e20</code></td><td><span class="swatch" style="background:#1b5e20"></span></td><td>Button hover states, gradient endpoints</td></tr>
+    <tr><td>Green Accent</td><td><code>#388e3c</code></td><td><span class="swatch" style="background:#388e3c"></span></td><td>Gradient midpoints</td></tr>
+    <tr><td>Amber</td><td><code>#f59e0b</code></td><td><span class="swatch" style="background:#f59e0b"></span></td><td>Star ratings, warning badges, "High Demand"</td></tr>
+    <tr><td>Red</td><td><code>#dc2626</code></td><td><span class="swatch" style="background:#dc2626"></span></td><td>Errors, unavailable, cancel buttons</td></tr>
+    <tr><td>Blue</td><td><code>#3b82f6</code></td><td><span class="swatch" style="background:#3b82f6"></span></td><td>User location marker, info badges</td></tr>
+    <tr><td>Sidebar Dark</td><td><code>#0f1a12</code></td><td><span class="swatch" style="background:#0f1a12"></span></td><td>Dashboard sidebar background</td></tr>
+  </tbody>
+</table>
+
+<h2>6.2 Typography</h2>
+<table>
+  <thead><tr><th>Font</th><th>Weight Range</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Public Sans</strong></td><td>300–900</td><td>Primary display font — headings, body text</td></tr>
+    <tr><td><strong>Space Grotesk</strong></td><td>400–700</td><td>Dashboard numbers, metric values, section titles</td></tr>
+    <tr><td><strong>DM Sans</strong></td><td>300–700</td><td>Dashboard body text, sidebar</td></tr>
+  </tbody>
+</table>
+<p>All loaded via Google Fonts CDN.</p>
+
+<h2>6.3 Animations &amp; Keyframes</h2>
+<table>
+  <thead><tr><th>Animation</th><th>Used For</th></tr></thead>
+  <tbody>
+    <tr><td><code>shimmer</code></td><td>Button shine effect on hover (diagonal sweep)</td></tr>
+    <tr><td><code>pulse-ring</code></td><td>Pulsing green glow</td></tr>
+    <tr><td><code>float-up</code></td><td>Subtle floating movement</td></tr>
+    <tr><td><code>fill-slide</code></td><td>Scale-X fill animation</td></tr>
+    <tr><td><code>slide-in-from-right/left</code></td><td>Page transition animations</td></tr>
+    <tr><td><code>pill-slide-in</code></td><td>Nav pill pop-in with overshoot (0.7 → 1.05 → 1.0)</td></tr>
+    <tr><td><code>pulse-map</code></td><td>Map marker pulse effect (Leaflet markers)</td></tr>
+  </tbody>
+</table>
+
+<h2>6.4 Button Utility Classes</h2>
+<table>
+  <thead><tr><th>Class</th><th>Visual Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>.btn-primary</code></td><td>Green bg, shimmer on hover, lift + shadow, press scale</td></tr>
+    <tr><td><code>.btn-ghost</code></td><td>Transparent, fill-from-left on hover, lift</td></tr>
+    <tr><td><code>.btn-white</code></td><td>White bg, green gradient overlay on hover, subtle lift</td></tr>
+    <tr><td><code>.btn-nav</code></td><td>Minimal, slight lift on hover, press scale</td></tr>
+    <tr><td><code>.btn-cta</code></td><td>White bg, shimmer on hover, larger lift + shadow</td></tr>
+    <tr><td><code>.icon-nudge</code></td><td>Arrow icon shifts 4px right on parent hover</td></tr>
+  </tbody>
+</table>
+
+<h2>6.5 Glassmorphism Utilities</h2>
+<table>
+  <thead><tr><th>Class</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td><code>.glass-effect</code></td><td>Semi-transparent white + 10px blur (dark mode variant exists)</td></tr>
+    <tr><td><code>.modal-overlay</code></td><td>Dark semi-transparent + 4px blur</td></tr>
+    <tr><td><code>.modal-glass</code></td><td>Semi-transparent white + 20px blur (dark mode variant exists)</td></tr>
+  </tbody>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 7. DATA FLOW                                                -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">7</span> Data Flow</h1>
+
+<h2>Landing Page → Dashboard Flow</h2>
+<pre><code>LANDING PAGE
+│
+├── Navbar ─────────┐
+├── Hero ───────────┤ ── Login/Signup click ──→ AuthModal
+├── Equipment ──────┤                              │
+├── CTA ────────────┘                              │
+│                                            onSuccess()
+│                                                  │
+│                                                  ▼
+│                                           Dashboard.tsx
+│                                           ┌──────────────────────────────────┐
+│                                           │  State: rentals, notifications   │
+│                                           │                                  │
+│                                           │  Sidebar ←→ activeSection        │
+│                                           │        │                         │
+│                                           │   ┌────┼────────────────┐        │
+│                                           │   │ overview           │        │
+│                                           │   │ rentals  ←─────── │ ◀──┐   │
+│                                           │   │ browse   ──────── │ ───┘   │
+│                                           │   │ list-equipment    │        │
+│                                           │   │ earnings          │        │
+│                                           │   │ notifications     │        │
+│                                           │   │ profile           │        │
+│                                           │   └───────────────────┘        │
+│                                           │                                  │
+│                                           │  browse.onAddRental() → rentals  │
+│                                           └──────────────────────────────────┘</code></pre>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 8. KEY PATTERNS                                             -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<h1><span class="section-num">8</span> Key Patterns</h1>
+
+<h3>State Lifting</h3>
+<p>All dashboard state (rentals, notifications) is <strong>lifted to <code>Dashboard.tsx</code></strong> and passed down via props. Child components communicate upward via callbacks (<code>onCancel</code>, <code>onAddRental</code>, <code>onMarkRead</code>, etc.).</p>
+
+<h3>Inline Components</h3>
+<p>Landing page sections (Navbar, Hero, Features, Equipment, CTA, Footer) are defined <strong>inside <code>App.tsx</code></strong> rather than as separate files — they share the <code>useParallax</code> and <code>useScrollReveal</code> hooks.</p>
+
+<h3>Mock Data</h3>
+<p>All data is <strong>hardcoded in the frontend</strong>:</p>
+<ul>
+  <li>9 equipment listings with full addresses across North India</li>
+  <li>4 initial rental records</li>
+  <li>5 initial notifications</li>
+  <li>Monthly earnings summaries (Oct 2025 – Mar 2026)</li>
+  <li>User profile (Divya Sharma)</li>
+</ul>
+
+<h3>No Backend</h3>
+<p>There is <strong>no database, no API calls, no authentication backend</strong>. Express is installed as a dependency but not actively used. The <code>@google/genai</code> package is installed but not integrated into any UI component.</p>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 9. BUILD & RUN                                              -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<h1><span class="section-num">9</span> Build &amp; Run</h1>
+
+<table>
+  <thead><tr><th>Command</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td><code>npm run dev</code></td><td>Start dev server on port 3000 (all interfaces: <code>0.0.0.0</code>)</td></tr>
+    <tr><td><code>npm run build</code></td><td>Production build via Vite</td></tr>
+    <tr><td><code>npm run preview</code></td><td>Preview production build</td></tr>
+    <tr><td><code>npm run lint</code></td><td>TypeScript type-check (<code>tsc --noEmit</code>)</td></tr>
+    <tr><td><code>npm run clean</code></td><td>Remove <code>dist/</code> directory</td></tr>
+  </tbody>
+</table>
+
+<h3>Vite Configuration Highlights</h3>
+<ul>
+  <li><strong>Plugins:</strong> React + TailwindCSS (v4 Vite plugin)</li>
+  <li><strong>Path Alias:</strong> <code>@</code> → project root</li>
+  <li><strong>Env Injection:</strong> <code>process.env.GEMINI_API_KEY</code> available at build time</li>
+  <li><strong>HMR:</strong> Controllable via <code>DISABLE_HMR</code> env var (for AI Studio compatibility)</li>
+</ul>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 10. FILE SIZE SUMMARY                                       -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<h1><span class="section-num">10</span> File Size Summary</h1>
+
+<table>
+  <thead><tr><th>File</th><th>Lines</th><th>Size</th></tr></thead>
+  <tbody>
+    <tr><td>BrowseEquipment.tsx</td><td>501</td><td>28.4 KB</td></tr>
+    <tr><td>App.tsx</td><td>489</td><td>23.8 KB</td></tr>
+    <tr><td>i18n.tsx</td><td>295</td><td>21.8 KB</td></tr>
+    <tr><td>AuthModal.tsx</td><td>298</td><td>18.2 KB</td></tr>
+    <tr><td>Dashboard.tsx</td><td>285</td><td>17.5 KB</td></tr>
+    <tr><td>ListEquipment.tsx</td><td>306</td><td>16.4 KB</td></tr>
+    <tr><td>EquipmentMap.tsx</td><td>354</td><td>15.8 KB</td></tr>
+    <tr><td>MyRentals.tsx</td><td>226</td><td>11.7 KB</td></tr>
+    <tr><td>Earnings.tsx</td><td>176</td><td>9.8 KB</td></tr>
+    <tr><td>ProfileSettings.tsx</td><td>193</td><td>9.9 KB</td></tr>
+    <tr><td>HowItWorks.tsx</td><td>143</td><td>9.0 KB</td></tr>
+    <tr><td>index.css</td><td>266</td><td>7.4 KB</td></tr>
+    <tr><td>Sidebar.tsx</td><td>106</td><td>4.9 KB</td></tr>
+    <tr><td>Notifications.tsx</td><td>98</td><td>4.1 KB</td></tr>
+    <tr><td>Community.tsx</td><td>62</td><td>3.5 KB</td></tr>
+    <tr><td>LanguageSwitcher.tsx</td><td>56</td><td>2.2 KB</td></tr>
+    <tr><td>main.tsx</td><td>11</td><td>231 B</td></tr>
+    <tr style="background: #e8f5e9; font-weight: 700;">
+      <td><strong>TOTAL</strong></td><td><strong>~3,865</strong></td><td><strong>~204 KB</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 11. LUCIDE ICONS INVENTORY                                 -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">11</span> Lucide Icons Inventory</h1>
+
+<p>AgriRent uses the <code>lucide-react</code> icon library (v0.546.0). Below is a complete icon-to-component mapping.</p>
+
+<h2>11.1 Landing Page (App.tsx)</h2>
+<table>
+  <thead><tr><th>Icon</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td><code>Tractor</code></td><td>Navbar logo, Footer logo</td></tr>
+    <tr><td><code>Search</code></td><td>Navbar "Browse Equipment" item (conceptual)</td></tr>
+    <tr><td><code>Headset</code></td><td>Features section — "24/7 Support" icon</td></tr>
+    <tr><td><code>ShieldCheck</code></td><td>Features section — "Verified Equipment" icon</td></tr>
+    <tr><td><code>Truck</code></td><td>Features section — "Doorstep Delivery" icon</td></tr>
+    <tr><td><code>ArrowRight</code></td><td>CTA buttons arrow (Hero, Equipment, CTA sections)</td></tr>
+    <tr><td><code>Send</code></td><td>Imported but unused (newsletter placeholder)</td></tr>
+    <tr><td><code>Instagram</code></td><td>Footer social link</td></tr>
+    <tr><td><code>Github</code></td><td>Footer social link</td></tr>
+    <tr><td><code>Menu</code></td><td>Mobile hamburger menu button</td></tr>
+    <tr><td><code>X</code></td><td>Mobile menu close button</td></tr>
+  </tbody>
+</table>
+
+<h2>11.2 Dashboard (Dashboard.tsx)</h2>
+<table>
+  <thead><tr><th>Icon</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td><code>Calendar</code></td><td>Overview stat card / quick actions</td></tr>
+    <tr><td><code>Tractor</code></td><td>Welcome card watermark</td></tr>
+    <tr><td><code>Clock</code></td><td>Pending rentals stat card</td></tr>
+    <tr><td><code>IndianRupee</code></td><td>Spending stat card</td></tr>
+    <tr><td><code>ArrowRight</code></td><td>View all buttons</td></tr>
+    <tr><td><code>TrendingUp</code></td><td>Available equipment stat, quick action</td></tr>
+    <tr><td><code>Bell</code></td><td>Header notification button</td></tr>
+    <tr><td><code>Search</code></td><td>Header search bar, browse quick action</td></tr>
+    <tr><td><code>Menu</code></td><td>Mobile sidebar toggle</td></tr>
+    <tr><td><code>Zap</code></td><td>Active rentals stat card</td></tr>
+    <tr><td><code>ChevronRight</code></td><td>Quick action cards, "View all" links</td></tr>
+    <tr><td><code>Sparkles</code></td><td>"List Your Equipment" quick action</td></tr>
+  </tbody>
+</table>
+
+<h2>11.3 Sidebar.tsx</h2>
+<table>
+  <thead><tr><th>Icon</th><th>Nav Item</th></tr></thead>
+  <tbody>
+    <tr><td><code>LayoutDashboard</code></td><td>Dashboard (overview)</td></tr>
+    <tr><td><code>Calendar</code></td><td>My Rentals</td></tr>
+    <tr><td><code>Search</code></td><td>Browse</td></tr>
+    <tr><td><code>PlusCircle</code></td><td>List Equipment</td></tr>
+    <tr><td><code>TrendingUp</code></td><td>Earnings</td></tr>
+    <tr><td><code>Bell</code></td><td>Alerts (notifications)</td></tr>
+    <tr><td><code>UserCircle</code></td><td>Profile</td></tr>
+    <tr><td><code>LogOut</code></td><td>Logout button</td></tr>
+    <tr><td><code>X</code></td><td>Mobile close button</td></tr>
+    <tr><td><code>Tractor</code></td><td>Logo icon</td></tr>
+  </tbody>
+</table>
+
+<h2>11.4 BrowseEquipment.tsx</h2>
+<table>
+  <thead><tr><th>Icon</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td><code>Search</code></td><td>Text search input</td></tr>
+    <tr><td><code>X</code></td><td>Clear buttons & modal close</td></tr>
+    <tr><td><code>Calendar</code></td><td>Booking modal date picker label</td></tr>
+    <tr><td><code>CheckCircle</code></td><td>Booking confirmation animation</td></tr>
+    <tr><td><code>Filter</code></td><td>Category pills section label</td></tr>
+    <tr><td><code>MapPin</code></td><td>Address block icon</td></tr>
+    <tr><td><code>Phone</code></td><td>Expanded owner phone number</td></tr>
+    <tr><td><code>Star</code></td><td>Imported but uses text ★ instead</td></tr>
+    <tr><td><code>Hash</code></td><td>Pincode input, pincode badges on cards</td></tr>
+    <tr><td><code>Home</code></td><td>Expanded owner address</td></tr>
+    <tr><td><code>ChevronDown</code></td><td>Owner info expand/collapse toggle</td></tr>
+  </tbody>
+</table>
+
+<h2>11.5 Other Dashboard Components</h2>
+<table>
+  <thead><tr><th>Component</th><th>Icons Used</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Earnings.tsx</strong></td><td><code>TrendingUp</code>, <code>IndianRupee</code>, <code>ArrowUpRight</code>, <code>Download</code>, <code>BarChart3</code>, <code>Activity</code></td></tr>
+    <tr><td><strong>MyRentals.tsx</strong></td><td><code>Calendar</code>, <code>CheckCircle</code>, <code>Clock</code>, <code>AlertCircle</code>, <code>XCircle</code>, <code>Eye</code>, <code>X</code></td></tr>
+    <tr><td><strong>ListEquipment.tsx</strong></td><td><code>PlusCircle</code>, <code>Tractor</code>, <code>CheckCircle</code>, <code>Upload</code>, <code>MapPin</code>, <code>Tag</code>, <code>IndianRupee</code>, <code>AlignLeft</code>, <code>X</code>, <code>Calendar</code></td></tr>
+    <tr><td><strong>Notifications.tsx</strong></td><td><code>Bell</code>, <code>CheckCheck</code>, <code>Calendar</code>, <code>AlertCircle</code>, <code>IndianRupee</code>, <code>Info</code></td></tr>
+    <tr><td><strong>ProfileSettings.tsx</strong></td><td><code>UserCircle</code>, <code>Save</code>, <code>CheckCircle</code>, <code>Camera</code>, <code>MapPin</code>, <code>Phone</code>, <code>Mail</code>, <code>Tractor</code></td></tr>
+    <tr><td><strong>HowItWorks.tsx</strong></td><td><code>MapPin</code>, <code>Search</code>, <code>Calendar</code>, <code>Handshake</code>, <code>Tractor</code>, <code>DollarSign</code>, <code>TrendingUp</code>, <code>CheckCircle</code></td></tr>
+    <tr><td><strong>AuthModal.tsx</strong></td><td><code>X</code>, <code>Eye</code>, <code>EyeOff</code>, <code>Tractor</code>, <code>ArrowRight</code>, <code>ArrowLeft</code>, <code>CheckCircle</code>, <code>Users</code>, <code>Star</code>, <code>MapPin</code></td></tr>
+    <tr><td><strong>LanguageSwitcher.tsx</strong></td><td><code>Globe</code>, <code>ChevronDown</code></td></tr>
+  </tbody>
+</table>
+
+<p><strong>Total unique icons:</strong> ~35 from lucide-react across the entire application.</p>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 12. RESPONSIVE DESIGN & BREAKPOINTS                        -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">12</span> Responsive Design &amp; Breakpoints</h1>
+
+<h2>12.1 Tailwind Breakpoint Strategy</h2>
+<p>AgriRent uses TailwindCSS v4's default breakpoints (mobile-first):</p>
+
+<table>
+  <thead><tr><th>Prefix</th><th>Min Width</th><th>Typical Devices</th></tr></thead>
+  <tbody>
+    <tr><td><code>sm:</code></td><td>640px</td><td>Large phones, small tablets</td></tr>
+    <tr><td><code>md:</code></td><td>768px</td><td>Tablets, small laptops</td></tr>
+    <tr><td><code>lg:</code></td><td>1024px</td><td>Laptops, desktops</td></tr>
+    <tr><td><code>xl:</code></td><td>1280px</td><td>Large desktops</td></tr>
+  </tbody>
+</table>
+
+<h2>12.2 Component-Level Responsive Patterns</h2>
+<table>
+  <thead><tr><th>Component</th><th>Mobile (&lt;768px)</th><th>Desktop (≥768px)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Navbar</strong></td>
+      <td>Hamburger menu icon; nav items in dropdown panel; login/signup stacked</td>
+      <td>Horizontal pill navigation; login/signup inline; language switcher visible</td>
+    </tr>
+    <tr>
+      <td><strong>Hero</strong></td>
+      <td><code>h-[600px]</code>, <code>text-5xl</code> heading, CTA buttons stacked vertically</td>
+      <td><code>h-[700px]</code>, <code>text-7xl</code> heading, CTA buttons side-by-side (<code>sm:flex-row</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Features</strong></td>
+      <td>Single column — feature cards stacked above image</td>
+      <td>Two-column grid (<code>lg:grid-cols-2</code>) — cards left, parallax image right</td>
+    </tr>
+    <tr>
+      <td><strong>Equipment Cards</strong></td>
+      <td>Single column (<code>grid-cols-1</code>)</td>
+      <td>Three columns (<code>md:grid-cols-3</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Dashboard Sidebar</strong></td>
+      <td>Hidden off-screen (<code>-translate-x-full</code>); slides in on hamburger click; backdrop overlay</td>
+      <td>Static sidebar always visible (<code>lg:translate-x-0 lg:static</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Dashboard Header</strong></td>
+      <td>Hamburger icon visible; search bar hidden</td>
+      <td>Full header with search bar (<code>md:flex</code>); avatar + name visible</td>
+    </tr>
+    <tr>
+      <td><strong>Overview Stats</strong></td>
+      <td>2-column grid (<code>grid-cols-2</code>)</td>
+      <td>4-column grid (<code>xl:grid-cols-4</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>Browse Equipment Grid</strong></td>
+      <td>1 column</td>
+      <td>2 columns (<code>md:grid-cols-2</code>), 3 columns (<code>xl:grid-cols-3</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>HowItWorks Steps</strong></td>
+      <td>1 column (<code>grid-cols-1</code>); connecting line hidden</td>
+      <td>2 columns (<code>md:grid-cols-2</code>) → 4 columns (<code>lg:grid-cols-4</code>); connecting line visible</td>
+    </tr>
+    <tr>
+      <td><strong>Owner Section (HowItWorks)</strong></td>
+      <td>1 column (<code>grid-cols-1</code>)</td>
+      <td>2 → 4 columns (<code>sm:grid-cols-2 lg:grid-cols-4</code>)</td>
+    </tr>
+    <tr>
+      <td><strong>AuthModal Login</strong></td>
+      <td>Single panel (marketing panel hidden)</td>
+      <td>Split panel — marketing left, form right</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>12.3 Key Responsive Utilities Used</h2>
+<ul>
+  <li><strong><code>hidden md:flex</code></strong> — Desktop-only nav, desktop-only search</li>
+  <li><strong><code>md:hidden</code></strong> — Mobile-only hamburger, mobile-only nav dropdown</li>
+  <li><strong><code>lg:hidden</code> / <code>lg:translate-x-0</code></strong> — Sidebar mobile toggle</li>
+  <li><strong><code>flex-col sm:flex-row</code></strong> — CTA button stacking → inline on small screens</li>
+  <li><strong><code>max-w-7xl mx-auto</code></strong> — Content container capped at 1280px, centered</li>
+  <li><strong><code>px-4 sm:px-6 lg:px-8</code></strong> — Progressive horizontal padding</li>
+</ul>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 13. EXTERNAL RESOURCES & CDN DEPENDENCIES                  -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">13</span> External Resources &amp; CDN Dependencies</h1>
+
+<h2>13.1 Google Fonts (loaded in index.css)</h2>
+<table>
+  <thead><tr><th>Font</th><th>CDN URL</th><th>Weights</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Public Sans</td>
+      <td><code>fonts.googleapis.com/css2?family=Public+Sans</code></td>
+      <td>300, 400, 500, 600, 700, 800, 900</td>
+    </tr>
+    <tr>
+      <td>Space Grotesk</td>
+      <td><code>fonts.googleapis.com/css2?family=Space+Grotesk</code></td>
+      <td>400, 500, 600, 700</td>
+    </tr>
+    <tr>
+      <td>DM Sans</td>
+      <td><code>fonts.googleapis.com/css2?family=DM+Sans</code></td>
+      <td>300, 400, 500, 600, 700 (optical size 9..40)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>13.2 Image Sources</h2>
+<table>
+  <thead><tr><th>Source Domain</th><th>Content</th><th>Used In</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><code>lh3.googleusercontent.com/aida-public/</code></td>
+      <td>Equipment photos (Tractor, Harvester, Tiller)</td>
+      <td>Landing equipment cards, BrowseEquipment listings, Dashboard overview + recommended, Earnings top equipment, MyRentals images</td>
+    </tr>
+    <tr>
+      <td><code>t4.ftcdn.net</code></td>
+      <td>Hero background, Irrigation Pump, Field Sprayer, Seed Drill, Combine Harvester, Disc Plough photos</td>
+      <td>Hero section background, BrowseEquipment listings, Dashboard recommended</td>
+    </tr>
+    <tr>
+      <td><code>www.shutterstock.com</code></td>
+      <td>Features section farmer image</td>
+      <td>Features right-side parallax image</td>
+    </tr>
+    <tr>
+      <td><code>www.transparenttextures.com</code></td>
+      <td>Cubes pattern texture</td>
+      <td>HowItWorks CTA section background overlay</td>
+    </tr>
+  </tbody>
+</table>
+<div class="warning">All images are loaded from external CDNs. The app has <strong>no local image assets</strong> except one marketing icon (<code>agrirent_marketing_icon_*.png</code>). If these CDN URLs become unavailable, images will fail to load.</div>
+
+<h2>13.3 Map Tile Server (EquipmentMap.tsx)</h2>
+<table>
+  <thead><tr><th>Provider</th><th>URL Template</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>OpenStreetMap</td>
+      <td><code>https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png</code></td>
+    </tr>
+  </tbody>
+</table>
+<p>Leaflet CSS is loaded from: <code>https://unpkg.com/leaflet@1.9.4/dist/leaflet.css</code></p>
+
+<h2>13.4 External Links</h2>
+<table>
+  <thead><tr><th>Link</th><th>Location</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>Instagram (<code>instagram.com/agrirent.pvt</code>)</td>
+      <td>Footer social icon</td>
+      <td>Opens in new tab, real account link</td>
+    </tr>
+    <tr>
+      <td>GitHub (<code>#</code> placeholder)</td>
+      <td>Footer social icon</td>
+      <td>Placeholder link — not connected to a real repo</td>
+    </tr>
+    <tr>
+      <td>About / Contact / FAQ (<code>#</code> placeholders)</td>
+      <td>Footer links</td>
+      <td>Placeholder links — no pages created</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 14. KNOWN LIMITATIONS & FUTURE SCOPE                       -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">14</span> Known Limitations &amp; Future Scope</h1>
+
+<h2>14.1 Current Limitations</h2>
+<table>
+  <thead><tr><th>Area</th><th>Current State</th><th>Impact</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Authentication</strong></td>
+      <td>Frontend-only simulation — no backend validation, no session, no tokens</td>
+      <td>Any user can access the dashboard by submitting the form</td>
+    </tr>
+    <tr>
+      <td><strong>Data Persistence</strong></td>
+      <td>All data is in-memory React state; resets on page refresh</td>
+      <td>Bookings, rentals, notifications, and profile changes are lost on reload</td>
+    </tr>
+    <tr>
+      <td><strong>Routing</strong></td>
+      <td>Custom state-based router; no URL path changes, no browser history</td>
+      <td>Back button doesn't work; URLs are not sharable; deep linking impossible</td>
+    </tr>
+    <tr>
+      <td><strong>Equipment Map</strong></td>
+      <td>Component exists (<code>EquipmentMap.tsx</code>, 354 lines) but is not rendered in any view</td>
+      <td>Map functionality is scaffolded but not visible to users</td>
+    </tr>
+    <tr>
+      <td><strong>Community Section</strong></td>
+      <td>Component exists (<code>Community.tsx</code>) but is not rendered in any route</td>
+      <td>Community features not accessible</td>
+    </tr>
+    <tr>
+      <td><strong>Motion Library</strong></td>
+      <td>Installed (<code>motion</code> v12.23.24) but not used in any component</td>
+      <td>Adds bundle size (~40KB min) without benefit</td>
+    </tr>
+    <tr>
+      <td><strong>Express Server</strong></td>
+      <td>Installed as a dependency but no server file or routes exist</td>
+      <td>Backend capability is available but not utilized</td>
+    </tr>
+    <tr>
+      <td><strong>Google GenAI</strong></td>
+      <td><code>@google/genai</code> installed with API key config, but no UI integration</td>
+      <td>AI features are configured but not implemented in the frontend</td>
+    </tr>
+    <tr>
+      <td><strong>i18n Coverage</strong></td>
+      <td>Only landing page is translated; dashboard/auth are English-only</td>
+      <td>Non-English speakers see mixed languages after login</td>
+    </tr>
+    <tr>
+      <td><strong>Image Hosting</strong></td>
+      <td>All images loaded from external CDNs (Google, Shutterstock, Adobe Stock)</td>
+      <td>Image availability depends on third-party CDN uptime; images may break</td>
+    </tr>
+    <tr>
+      <td><strong>Photo Upload</strong></td>
+      <td>ListEquipment has a photo upload UI but it's frontend only — files are not sent anywhere</td>
+      <td>Equipment listings cannot have real photos</td>
+    </tr>
+    <tr>
+      <td><strong>Export Feature</strong></td>
+      <td>Earnings "Export" button is UI-only</td>
+      <td>Users cannot actually download earning reports</td>
+    </tr>
+    <tr>
+      <td><strong>Footer Links</strong></td>
+      <td>About, Contact, FAQ all point to <code>#</code></td>
+      <td>No additional informational pages exist</td>
+    </tr>
+    <tr>
+      <td><strong>Payment System</strong></td>
+      <td>No payment gateway or simulation</td>
+      <td>Rental costs are displayed but no transactions occur</td>
+    </tr>
+    <tr>
+      <td><strong>Accessibility</strong></td>
+      <td>Basic — no ARIA labels, keyboard navigation is limited, no screen reader optimization</td>
+      <td>Does not meet WCAG guidelines</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>14.2 Unused Dependencies</h2>
+<table>
+  <thead><tr><th>Package</th><th>Version</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td><code>motion</code> (Framer Motion)</td><td>12.23.24</td><td>Installed, not imported in any component</td></tr>
+    <tr><td><code>@google/genai</code></td><td>1.29.0</td><td>Installed, API key configured, not used in UI</td></tr>
+    <tr><td><code>express</code></td><td>4.21.2</td><td>Installed, no Express server or routes defined</td></tr>
+    <tr><td><code>dotenv</code></td><td>17.2.3</td><td>Installed, env vars handled by Vite instead</td></tr>
+  </tbody>
+</table>
+
+<h2>14.3 Future Scope / Roadmap</h2>
+<table>
+  <thead><tr><th>Priority</th><th>Feature</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>🔴 High</td><td>Backend API</td><td>Express/Node.js REST API with MongoDB/PostgreSQL for user auth, equipment CRUD, bookings</td></tr>
+    <tr><td>🔴 High</td><td>Real Authentication</td><td>JWT/session-based auth with password hashing, email verification, OAuth</td></tr>
+    <tr><td>🔴 High</td><td>Database Integration</td><td>Persistent storage for users, equipment, rentals, notifications</td></tr>
+    <tr><td>🟡 Medium</td><td>Equipment Map Integration</td><td>Render the existing <code>EquipmentMap</code> component as a tab/toggle in Browse Equipment</td></tr>
+    <tr><td>🟡 Medium</td><td>Payment Gateway</td><td>Razorpay/Stripe integration for rental payments</td></tr>
+    <tr><td>🟡 Medium</td><td>React Router</td><td>Replace custom state router with React Router for proper URL navigation and browser history</td></tr>
+    <tr><td>🟡 Medium</td><td>Full i18n Coverage</td><td>Translate dashboard, auth modals, and all system messages</td></tr>
+    <tr><td>🟡 Medium</td><td>Image Upload</td><td>Cloud storage (S3/GCS) for equipment photos</td></tr>
+    <tr><td>🟢 Low</td><td>AI Integration</td><td>Use GenAI for smart equipment recommendations, chatbot support</td></tr>
+    <tr><td>🟢 Low</td><td>Community Section</td><td>Wire up the existing Community component with forums/discussions</td></tr>
+    <tr><td>🟢 Low</td><td>PWA Support</td><td>Service worker, offline mode, push notifications</td></tr>
+    <tr><td>🟢 Low</td><td>Real-time Notifications</td><td>WebSocket integration for live booking updates</td></tr>
+    <tr><td>🟢 Low</td><td>Reviews &amp; Ratings</td><td>Post-rental review system for equipment and owners</td></tr>
+  </tbody>
+</table>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- 15. GLOSSARY                                               -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<h1><span class="section-num">15</span> Glossary</h1>
+
+<table>
+  <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+  <tbody>
+    <tr><td><strong>HMR</strong></td><td>Hot Module Replacement — Vite feature that updates modules in the browser without full page reload</td></tr>
+    <tr><td><strong>StrictMode</strong></td><td>React wrapper that activates additional checks and warnings in development builds</td></tr>
+    <tr><td><strong>i18n</strong></td><td>Internationalization — the system for supporting multiple languages</td></tr>
+    <tr><td><strong>Context API</strong></td><td>React mechanism for passing data through the component tree without prop drilling</td></tr>
+    <tr><td><strong>Parallax</strong></td><td>Visual effect where background elements move at a different speed than foreground elements during scroll</td></tr>
+    <tr><td><strong>IntersectionObserver</strong></td><td>Browser API used to detect when elements enter the viewport (used in scroll-reveal hook)</td></tr>
+    <tr><td><strong>Glassmorphism</strong></td><td>UI design style using semi-transparent backgrounds with backdrop blur effects</td></tr>
+    <tr><td><strong>ESModule</strong></td><td>ECMAScript Module system — uses <code>import</code>/<code>export</code> syntax natively</td></tr>
+    <tr><td><strong>Haversine Formula</strong></td><td>Mathematical formula for calculating distances between two points on the Earth's surface (used in EquipmentMap)</td></tr>
+    <tr><td><strong>TailwindCSS v4</strong></td><td>Utility-first CSS framework; v4 uses a Vite plugin instead of PostCSS</td></tr>
+    <tr><td><strong>Lucide</strong></td><td>Open-source icon library (fork of Feather Icons) used via <code>lucide-react</code></td></tr>
+    <tr><td><strong>Leaflet</strong></td><td>Open-source JavaScript library for interactive maps (used in EquipmentMap)</td></tr>
+    <tr><td><strong>MVP</strong></td><td>Minimum Viable Product — the current state of the project with core features demonstrated</td></tr>
+    <tr><td><strong>State Lifting</strong></td><td>React pattern of moving state to a common ancestor component so multiple children can share it</td></tr>
+    <tr><td><strong>Pincode</strong></td><td>Indian postal code system (6 digits) — used as primary filter in equipment search</td></tr>
+    <tr><td><strong>flyTo</strong></td><td>Leaflet map animation that smoothly pans and zooms to a target location</td></tr>
+  </tbody>
+</table>
+
+<hr>
+<p style="text-align:center; color: #888; font-size: 9pt; margin-top: 30px;">
+  📄 AgriRent Project Documentation — 15 Sections · Generated April 2026
+</p>
+
+</body>
+</html>
